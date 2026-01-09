@@ -5,19 +5,17 @@ interface ProtectedRouteProps {
 }
 
 const ProtectedRoute = ({ allowedRoles }: ProtectedRouteProps) => {
-  const token = localStorage.getItem("token");
+  const user = localStorage.getItem("user");
   const userRole = localStorage.getItem("role");
 
-  if (!token) {
-    return <Navigate to="/login" replace />;
-  }
-
-  if (!userRole) {
+  if (!user || !userRole) {
     return <Navigate to="/login" replace />;
   }
 
   if (!allowedRoles.includes(userRole as "user" | "admin")) {
-    return <Navigate to="/login" replace />;
+    return (
+      <Navigate to={userRole === "admin" ? "/admin" : "/dashboard"} replace />
+    );
   }
 
   return <Outlet />;

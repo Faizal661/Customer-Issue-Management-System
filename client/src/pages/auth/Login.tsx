@@ -19,12 +19,10 @@ const Login = () => {
     onSubmit: async (values) => {
       try {
         const response = await API.post("/auth/login", values);
+        localStorage.setItem("role", response.data.role);
+        localStorage.setItem("user", JSON.stringify(response.data));
 
-        localStorage.setItem("token", response.data.token);
-        localStorage.setItem("role", response.data.user.role);
-        localStorage.setItem("user", JSON.stringify(response.data.user));
-
-        if (response.data.user.role === "admin") {
+        if (response.data.role === "admin") {
           navigate("/admin");
           toast.success("Login successful");
         } else {

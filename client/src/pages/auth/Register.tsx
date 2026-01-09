@@ -3,6 +3,7 @@ import * as Yup from "yup";
 import { Link } from "react-router-dom";
 import API from "../../api/axios";
 import { useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
 
 const Register = () => {
   const navigate = useNavigate();
@@ -28,10 +29,10 @@ const Register = () => {
           role: "user",
         });
 
-        alert("Registration successful! Please login.");
+        toast.success("Registration successful! Please login.");
         navigate("/login");
       } catch (error: any) {
-        alert(error.response?.data?.message || "Registration failed");
+        toast.error(error.response?.data?.message || "Registration failed");
       }
     },
   });

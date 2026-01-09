@@ -1,15 +1,24 @@
 import toast from "react-hot-toast";
+import API from "../api/axios";
 
 const Navbar = () => {
   const userString = localStorage.getItem("user");
   const user = userString ? JSON.parse(userString) : null;
 
-  const handleLogout = () => {
-    localStorage.clear();
-    toast.success("Logged out successfully");
-    setTimeout(() => {
-      window.location.href = "/login";
-    }, 800);
+  const handleLogout = async () => {
+    try {
+      await API.post("/auth/logout");
+    } catch (error) {
+      toast.error("Logout failed");
+      console.error("Server logout failed, clearing local state anyway", error);
+    } finally {
+      localStorage.clear();
+      toast.success("Logged out successfully");
+
+      setTimeout(() => {
+        window.location.href = "/login";
+      }, 800);
+    }
   };
 
   if (!user) return null;

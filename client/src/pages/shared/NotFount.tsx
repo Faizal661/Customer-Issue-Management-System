@@ -4,15 +4,14 @@ const NotFound = () => {
   const navigate = useNavigate();
 
   const handleRedirect = () => {
-    const token = localStorage.getItem("token");
-    const userString = localStorage.getItem("user");
+    const userData = localStorage.getItem("user");
 
-    if (token && userString) {
-      const user = JSON.parse(userString);
-      if (user.role === "admin") {
-        navigate("/admin");
-      } else {
+    if (userData) {
+      const user = JSON.parse(userData);
+      if (user.role === "user") {
         navigate("/dashboard");
+      } else {
+        navigate("/admin");
       }
     } else {
       navigate("/login");

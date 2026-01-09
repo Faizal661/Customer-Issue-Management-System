@@ -9,15 +9,15 @@ import Navbar from "../../components/Navbar";
 const UserDashboard = () => {
   const navigate = useNavigate();
   const [showModal, setShowModal] = useState(false);
-  const [tickets, setTickets] = useState([]); // State for actual data
+  const [tickets, setTickets] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // --- 1. Fetch Actual Data ---
   const fetchUserTickets = async () => {
     try {
       const response = await API.get("/tickets/my-tickets");
+      console.log(response);
       setTickets(response.data);
-    } catch (error: any) {
+    } catch (error) {
       toast.error("Failed to load your tickets");
     } finally {
       setLoading(false);
@@ -28,7 +28,6 @@ const UserDashboard = () => {
     fetchUserTickets();
   }, []);
 
-  // --- 2. Helper for Priority Styling ---
   const getPriorityStyles = (priority: string) => {
     switch (priority.toLowerCase()) {
       case "urgent":
@@ -47,7 +46,7 @@ const UserDashboard = () => {
       title: "",
       description: "",
       category: "Technical Support",
-      priority: "low", // Lowercase to match DB ENUMs
+      priority: "low",
     },
     validationSchema: Yup.object({
       title: Yup.string().required("Required"),
@@ -64,7 +63,7 @@ const UserDashboard = () => {
         toast.success("Ticket raised successfully!", { id: loadingToast });
         setShowModal(false);
         formik.resetForm();
-        fetchUserTickets(); // --- 3. Refresh list after creation ---
+        fetchUserTickets();
       } catch (error: any) {
         toast.error(error.response?.data?.message || "Something went wrong", {
           id: loadingToast,
@@ -89,7 +88,6 @@ const UserDashboard = () => {
           </button>
         </div>
 
-        {/* --- 4. Render Actual Tickets or Loading State --- */}
         {loading ? (
           <div className="text-center py-20 text-gray-400">
             Loading your tickets...

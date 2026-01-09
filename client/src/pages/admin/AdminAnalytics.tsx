@@ -2,6 +2,9 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import API from "../../api/axios";
 import toast from "react-hot-toast";
+import Navbar from "../../components/Navbar";
+import { STATUS_COLORS } from "../../constants/colors.constants";
+import type { AnalyticsData } from "../../types/analytics.types";
 import {
   BarChart,
   Bar,
@@ -14,32 +17,6 @@ import {
   Cell,
   Legend,
 } from "recharts";
-import Navbar from "../../components/Navbar";
-
-const STATUS_COLORS: any = {
-  open: "#ef4444", // Red
-  inprogress: "#EAB308", // Yellow
-  resolved: "#22c55e", // Green
-  reopened: "#f97316", // Orange
-  closed: "#64748b", // Slate
-};
-
-interface StatusCount {
-  name: string;
-  value: number;
-  [key: string]: any;
-}
-
-interface VolumeData {
-  name: string;
-  tickets: number;
-  [key: string]: any;
-}
-
-interface AnalyticsData {
-  statusCounts: StatusCount[];
-  volumeData: VolumeData[];
-}
 
 const AdminAnalytics = () => {
   const navigate = useNavigate();
@@ -53,7 +30,6 @@ const AdminAnalytics = () => {
     const fetchAnalytics = async () => {
       try {
         const res = await API.get(`/tickets/analytics?range=${range}`);
-        // Map backend data to Recharts format
         const statusData = res.data.statusCounts.map(
           (s: { status: string; count: number }) => ({
             name: s.status,
@@ -87,7 +63,6 @@ const AdminAnalytics = () => {
     <div className="min-h-screen bg-gray-50">
       <Navbar />
       <div className="p-6 bg-gray-50 min-h-screen">
-        {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
           <div>
             <h1 className="text-2xl font-bold text-gray-800">

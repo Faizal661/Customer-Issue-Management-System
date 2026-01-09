@@ -26,8 +26,6 @@ const TicketDetails = ({ isAdmin }: { isAdmin: boolean }) => {
           API.get(`/tickets/${id}`),
           API.get(`/messages/${id}`),
         ]);
-        console.log("ticketRes", ticketRes.data);
-        console.log("messagesRes", messagesRes.data);
         setTicket(ticketRes.data);
         setMessages(messagesRes.data);
         scrollToBottom();

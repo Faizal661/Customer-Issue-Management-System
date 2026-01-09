@@ -58,7 +58,7 @@ export const authController = {
       if (!isMatch) {
         sendResponse(
           res,
-          HttpResCode.UNAUTHORIZED,
+          HttpResCode.BAD_REQUEST,
           HttpResMsg.INVALID_CREDENTIALS
         );
         return;

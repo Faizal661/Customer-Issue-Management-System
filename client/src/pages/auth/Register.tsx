@@ -1,25 +1,16 @@
 import { useFormik } from "formik";
-import * as Yup from "yup";
 import { Link } from "react-router-dom";
 import API from "../../api/axios";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
+import { registerSchema } from "../../schema/register.schema";
 
 const Register = () => {
   const navigate = useNavigate();
 
   const formik = useFormik({
     initialValues: { name: "", email: "", password: "", confirmPassword: "" },
-    validationSchema: Yup.object({
-      name: Yup.string().min(2, "Name too short").required("Required"),
-      email: Yup.string().email("Invalid email").required("Required"),
-      password: Yup.string()
-        .min(6, "At least 6 characters")
-        .required("Required"),
-      confirmPassword: Yup.string()
-        .oneOf([Yup.ref("password")], "Passwords must match")
-        .required("Required"),
-    }),
+    validationSchema: registerSchema,
     onSubmit: async (values) => {
       try {
         await API.post("/auth/register", {

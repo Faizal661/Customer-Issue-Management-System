@@ -7,21 +7,17 @@ import Navbar from "../../components/Navbar";
 const AdminDashboard = () => {
   const navigate = useNavigate();
 
-  // Data States
   const [tickets, setTickets] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // Pagination States
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(10);
   const [totalPages, setTotalPages] = useState(1);
   const [totalItems, setTotalItems] = useState(0);
 
-  // Filter States
   const [statusFilter, setStatusFilter] = useState("all");
   const [priorityFilter, setPriorityFilter] = useState("all");
 
-  // Fetch data from backend whenever filters or page change
   const fetchTickets = async () => {
     setLoading(true);
     try {
@@ -34,7 +30,6 @@ const AdminDashboard = () => {
         },
       });
 
-      // Backend should return { tickets, totalPages, totalItems, currentPage }
       setTickets(response.data.tickets);
       setTotalPages(response.data.totalPages);
       setTotalItems(response.data.totalItems);
@@ -49,7 +44,6 @@ const AdminDashboard = () => {
     fetchTickets();
   }, [currentPage, itemsPerPage, statusFilter, priorityFilter]);
 
-  // Reset to page 1 when filters change
   const handleFilterChange = (setter: any, value: string) => {
     setter(value);
     setCurrentPage(1);

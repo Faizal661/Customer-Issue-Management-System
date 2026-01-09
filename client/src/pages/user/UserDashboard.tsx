@@ -1,10 +1,11 @@
 import { useState, useEffect } from "react";
 import { useFormik } from "formik";
-import * as Yup from "yup";
 import { useNavigate } from "react-router-dom";
 import API from "../../api/axios";
 import toast from "react-hot-toast";
 import Navbar from "../../components/Navbar";
+import { getPriorityStyles } from "../../constants/priority-styles.constants";
+import { ticketSchema } from "../../schema/ticket.schema";
 
 const UserDashboard = () => {
   const navigate = useNavigate();
@@ -15,7 +16,6 @@ const UserDashboard = () => {
   const fetchUserTickets = async () => {
     try {
       const response = await API.get("/tickets/my-tickets");
-      console.log(response);
       setTickets(response.data);
     } catch (error) {
       toast.error("Failed to load your tickets");
@@ -28,19 +28,6 @@ const UserDashboard = () => {
     fetchUserTickets();
   }, []);
 
-  const getPriorityStyles = (priority: string) => {
-    switch (priority.toLowerCase()) {
-      case "urgent":
-        return "border-red-500 bg-red-100 text-red-700";
-      case "high":
-        return "border-orange-500 bg-orange-100 text-orange-700";
-      case "medium":
-        return "border-yellow-500 bg-yellow-100 text-yellow-700";
-      default:
-        return "border-blue-500 bg-blue-100 text-blue-700";
-    }
-  };
-
   const formik = useFormik({
     initialValues: {
       title: "",
@@ -48,14 +35,7 @@ const UserDashboard = () => {
       category: "Technical Support",
       priority: "low",
     },
-    validationSchema: Yup.object({
-      title: Yup.string().required("Required"),
-      description: Yup.string()
-        .min(10, "Details are too short")
-        .required("Required"),
-      category: Yup.string().required("Required"),
-      priority: Yup.string().required("Required"),
-    }),
+    validationSchema: ticketSchema,
     onSubmit: async (values) => {
       const loadingToast = toast.loading("Creating your ticket...");
       try {

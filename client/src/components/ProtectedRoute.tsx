@@ -1,8 +1,5 @@
 import { Navigate, Outlet } from "react-router-dom";
-
-interface ProtectedRouteProps {
-  allowedRoles: ("user" | "admin")[];
-}
+import type { ProtectedRouteProps } from "../types/protected-routes.types";
 
 const ProtectedRoute = ({ allowedRoles }: ProtectedRouteProps) => {
   const user = localStorage.getItem("user");

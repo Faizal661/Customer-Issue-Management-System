@@ -89,6 +89,12 @@ REDIS_HOST=
 REDIS_PORT=
 ```
 
+Create a `.env` file in the `/client` directory:
+
+```env
+VITE_API_URL=
+```
+
 ### 3. Backend Setup
 
 ```bash
